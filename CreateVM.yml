@@ -1,0 +1,24 @@
+- hosts: localhost
+  connection: local
+  tasks:
+    - name: Create Windows VM
+      azure_rm_virtualmachine:
+        ad_user: "ansibleuser@testazure83gmail.onmicrosoft.com"
+        password: "Ansible@123"
+        subscription_id: "cefc0075-5612-4b84-bf5e-4e143487b9ed"
+        resource_group: test1_group
+        name: "{{vm_name}}"
+        admin_username: "testuser"
+        admin_password: "pass@123"
+        vm_size: Standard_B1s
+        managed_disk_type: Standard_LRS
+        os_type: Windows
+        image:
+          #publisher:  microsoftwindowsserver
+          #offer: windowsserver
+          #sku: 2022-datacenter-azure-edition-core
+          offer: WindowsServer
+          publisher: MicrosoftWindowsServer
+          sku: 2016-Datacenter
+          version: latest
+        public_ip_allocation_method: Disabled
